@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貨櫃屋早餐店 | 質感晨食菜單</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght=400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-red: #A63F32;
+            --brand-dark: #2D1B17;
+            --bg-light: #FDFBF9;
+        }
+        body { 
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: var(--bg-light);
+            color: #4A3E3D;
+        }
+        
+        .navbar { 
+            background-color: var(--brand-dark); 
+            border-bottom: 4px solid var(--brand-red);
+        }
+        .navbar-brand { font-weight: 700; color: white !important; }
+        
+        .hero-banner {
+            background: linear-gradient(135deg, var(--brand-dark) 0%, #4a2722 100%);
+            color: white;
+            padding: 50px 20px;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .section-title {
+            border-left: 5px solid var(--brand-red);
+            padding-left: 12px;
+            margin: 35px 0 15px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            font-size: 1.35rem;
+        }
+
+        /* 質感卡片基本樣式 */
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            padding: 16px 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.25s ease;
+        }
+        .menu-card:hover {
+            border-color: var(--brand-red);
+            box-shadow: 0 5px 15px rgba(166,63,50,0.08);
+        }
+
+        /* 品項名稱樣式 */
+        .item-name {
+            font-weight: 700;
+            color: var(--brand-dark);
+            font-size: 1.1rem;
+            min-width: 80px;
+        }
+        
+        /* 價格標籤 */
+        .price-tag { 
+            color: var(--brand-red); 
+            font-weight: 700; 
+            font-size: 1.1rem;
+        }
+
+        /* 每欄獨立的表頭結構 */
+        .spec-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #776c6a;
+            font-size: 0.95rem;
+        }
+
+        .spec-price-group {
+            display: flex;
+            gap: 0;
+        }
+
+        .price-col {
+            width: 55px; 
+            text-align: center;
+        }
+        
+        footer { 
+            background: var(--brand-dark); 
+            color: #C5B9B7; 
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        .btn-call { 
+            background: var(--brand-red); 
+            color: white; 
+            border-radius: 50px; 
+            padding: 12px 35px; 
+            font-weight: bold; 
+            text-decoration: none; 
+            display: inline-block; 
+            box-shadow: 0 4px 12px rgba(166,63,50,0.3);
+        }
+
+        /* LINE QR Code 樣式 */
+        .line-qrcode {
+            max-width: 160px;
+            width: 100%;
+            border-radius: 12px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#"> 貨櫃屋早餐店</a>
+        <a href="tel:0958535577" class="btn btn-sm btn-outline-light px-3 rounded-pill">撥打電話</a>
+    </div>
+</nav>
+
+<div class="hero-banner text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-2">質感晨食．美滋滋美味</h1>
+        <p class="mb-0 opacity-75">新鮮現做，開啟您活力滿滿的一天</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        
+        <!-- ================= 蛋餅類 ================= -->
+        <div class="col-12">
+            <h3 class="section-title">蛋餅類</h3>
+            <div class="row">
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">原味</span><span class="price-tag">$30</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">玉米</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">肉鬆</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">火腿</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">熱狗</span><span class="price-tag">$40</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">培根</span><span class="price-tag">$40</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">鮪魚</span><span class="price-tag">$40</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">燻雞</span><span class="price-tag">$40</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">起司</span><span class="price-tag">$40</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">薯餅</span><span class="price-tag">$45</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">豬排</span><span class="price-tag">$50</span></div></div>
+            </div>
+        </div>
+
+        <!-- ================= 漢堡類 ================= -->
+        <div class="col-12">
+            <h3 class="section-title">漢堡類</h3>
+            <div class="row">
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">蛋堡</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">豬肉</span><span class="price-tag">$45</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">香雞</span><span class="price-tag">$45</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">豬排</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">燻雞</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">鮪魚</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">卡拉</span><span class="price-tag">$65</span></div></div>
+            </div>
+        </div>
+
+        <!-- ================= 吐司類 ================= -->
+        <div class="col-12">
+            <h3 class="section-title">吐司類</h3>
+            <div class="row">
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">夾蛋</span><span class="price-tag">$30</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">肉鬆蛋</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">火腿蛋</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">玉米蛋</span><span class="price-tag">$35</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">培根蛋</span><span class="price-tag">$40</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">法國土司</span><span class="price-tag">$45</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">法式火腿</span><span class="price-tag">$45</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">香雞蛋</span><span class="price-tag">$45</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">法式鮪魚</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">鮪魚蛋</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">燻雞蛋</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">豬排蛋</span><span class="price-tag">$50</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">總匯</span><span class="price-tag">$60</span></div></div>
+                <div class="col-md-4 col-sm-6"><div class="menu-card d-flex justify-content-between align-items-center"><span class="item-name">卡拉蛋</span><span class="price-tag">$65</span></div></div>
+            </div>
+        </div>
+
+        <!-- ================= 果醬類 ================= -->
+        <div class="col-12">
+            <h3 class="section-title">果醬類 (吐司 / 厚片)</h3>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">吐司</div><div class="price-col">厚片</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">花生</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">巧克力</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">吐司</div><div class="price-col">厚片</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">奶酥</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">藍莓</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$35</span></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">吐司</div><div class="price-col">厚片</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">草莓</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 中式點心 ================= -->
+        <div class="col-12">
+            <h3 class="section-title">中式點心</h3>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">原味</div><div class="price-col">加蛋</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">抓餅</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$45</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">煎餃</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$40</span></div><div class="price-col"><span class="price-tag">$55</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">水果燒餅</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$40</span></div><div class="price-col"><span class="price-tag">-</span></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">原味</div><div class="price-col">加蛋</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">蘿蔔糕</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">$50</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">熱狗蛋</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">-</span></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">原味</div><div class="price-col">加蛋</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">鐵板麵</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$40</span></div><div class="price-col"><span class="price-tag">$55</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">水餃</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">-</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 飲料類 ================= -->
+        <div class="col-12">
+            <h3 class="section-title">飲料類</h3>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">小</div><div class="price-col">中</div><div class="price-col">大</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">紅茶</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$15</span></div><div class="price-col"><span class="price-tag">$20</span></div><div class="price-col"><span class="price-tag">$25</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">咖啡</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">$40</span></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">小</div><div class="price-col">中</div><div class="price-col">大</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">奶茶</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$20</span></div><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
+                    </div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">鮮奶茶</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">$45</span></div></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">小</div><div class="price-col">中</div><div class="price-col">大</div></div></div>
+                    <div class="menu-card d-flex justify-content-between align-items-center">
+                        <span class="item-name">豆漿</span>
+                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$20</span></div><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= 修正後的 Footer 區塊 ================= -->
+<footer>
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- 左邊欄位：放 LINE QR Code -->
+            <div class="col-md-4 text-center text-md-end mb-4 mb-md-0 pe-md-5">
+                <!-- 💡 這裡已經改成最標準的相對路徑 -->
+                <img src="官方.jpg" alt="官方 LINE QR Code" class="line-qrcode">
+            </div>
+            
+            <!-- 右邊欄位：放主要文字與按鈕 -->
+            <div class="col-md-8 text-center text-md-start ps-md-4">
+                <h2 class="mb-3 text-white fw-bold">想好要吃什麼了嗎？</h2>
+                <p class="mb-3 opacity-75 fs-5">預訂專線：0958-535-577</p>
+                <div class="mb-2">
+                    <a href="tel:0958535577" class="btn-call">立即撥號預訂</a>
+                </div>
+                <p class="mt-3 mb-0 text-white opacity-50 small"></p>
+            </div>
+        </div>
+
+        <!-- 底部的版權宣告 -->
+        <div class="mt-5 pt-4 border-top border-secondary opacity-50 text-center">
+            <small>&copy; 貨櫃屋早餐店</small>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
