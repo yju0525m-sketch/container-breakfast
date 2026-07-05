@@ -17,7 +17,7 @@
             font-family: 'Noto Sans TC', sans-serif; 
             background-color: var(--bg-light);
             color: #4A3E3D;
-            overflow-x: hidden; /* 徹底防止手機端橫向捲軸出現 */
+            overflow-x: hidden;
         }
         
         .navbar { 
@@ -26,12 +26,12 @@
         }
         .navbar-brand { font-weight: 700; color: white !important; }
 
-        /* ====== 1. 跑馬燈響應式優化 ====== */
+        /* ====== 跑馬燈樣式 ====== */
         .marquee-wrapper {
             background-color: var(--marquee-bg);
             color: #FFFFFF;
             padding: 12px 0;
-            font-size: 1.1rem; /* 稍微平衡行動端大小 */
+            font-size: 1.1rem;
             font-weight: 700;
             border-bottom: 2px solid var(--brand-dark);
             overflow: hidden;
@@ -52,195 +52,115 @@
             white-space: nowrap;
             box-shadow: 3px 0 8px rgba(0,0,0,0.3);
         }
-        .marquee-content-box {
-            overflow: hidden;
-            width: 100%;
-        }
-        .marquee-content {
-            display: inline-block;
-            white-space: nowrap;
-            padding-left: 100%;
-            animation: marquee 22s linear infinite;
-        }
-        .marquee-content:hover {
-            animation-play-state: paused;
-        }
-        .marquee-highlight {
-            color: #FFEB3B; 
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-        }
+        .marquee-content-box { overflow: hidden; width: 100%; }
+        .marquee-content { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 22s linear infinite; }
+        .marquee-highlight { color: #FFEB3B; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
         @keyframes marquee {
             0% { transform: translate3d(0, 0, 0); }
             100% { transform: translate3d(-100%, 0, 0); }
         }
         
-        /* ====== 2. Banner 響應式優化 ====== */
+        /* ====== Banner 樣式 ====== */
         .hero-banner {
             position: relative;
             background: linear-gradient(135deg, #2D1B17 0%, #4A2722 50%, #1F120F 100%);
             color: white;
-            padding: 50px 15px; /* 行動端內縮減少緊湊感 */
-            margin-bottom: 25px;
+            padding: 50px 15px;
+            margin-bottom: 35px;
             border-radius: 0 0 20px 20px;
-            overflow: hidden;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
         }
+        .hero-banner h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; }
+        .hero-banner p { font-size: 0.95rem; letter-spacing: 2px; margin-top: 10px; }
 
-        .hero-banner::before, .hero-banner::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(166,63,52,0.25) 0%, rgba(166,63,52,0) 70%);
-            filter: blur(20px);
-            pointer-events: none;
-        }
-        .hero-banner::before { width: 200px; height: 200px; top: -30px; left: -30px; animation: pulseGlow 8s infinite alternate; }
-        .hero-banner::after { width: 180px; height: 180px; bottom: -40px; right: -10px; animation: pulseGlow 6s infinite alternate-reverse; }
-
-        @keyframes pulseGlow {
-            0% { transform: scale(0.9); opacity: 0.7; }
-            100% { transform: scale(1.1); opacity: 1; }
-        }
-
-        .hero-title-wrapper { position: relative; z-index: 2; }
-        .hero-banner h1 {
-            font-size: 1.8rem; /* 手機端自動縮小字體防止換行爆開 */
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        .hero-banner h1::before, .hero-banner h1::after {
-            content: ""; display: inline-block; width: 15px; height: 2px;
-            background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.6));
-        }
-        .hero-banner h1::after { background: linear-gradient(to left, rgba(255,255,255,0), rgba(255,255,255,0.6)); }
-        .hero-banner p {
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-            margin-top: 10px;
-        }
-
-        /* ====== 3. 菜單卡片響應式全面防爆 ====== */
+        /* ====== 大卡片菜單樣式 (完美保留結構，僅刪除上方小字) ====== */
         .section-title {
             border-left: 5px solid var(--brand-red);
             padding-left: 12px;
-            margin: 30px 0 15px;
+            margin: 40px 0 20px;
             font-weight: 700;
             color: var(--brand-dark);
-            font-size: 1.25rem;
+            font-size: 1.3rem;
         }
-
         .menu-card {
             background: white;
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            padding: 14px 16px;
-            margin-bottom: 12px;
+            padding: 18px 24px;
+            margin-bottom: 8px;
             border: 1px solid rgba(0,0,0,0.04);
-            transition: all 0.25s ease;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap; /* 核心：寬度不夠時自動換行，絕不擠壓 */
-            gap: 8px;
+            transition: transform 0.2s ease;
         }
         .menu-card:hover {
-            border-color: var(--brand-red);
-            box-shadow: 0 5px 15px rgba(166,63,50,0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
         }
-
-        .item-name {
-            font-weight: 700;
-            color: var(--brand-dark);
-            font-size: 1.05rem;
-        }
+        .item-name { font-weight: 700; color: var(--brand-dark); font-size: 1.1rem; }
         
-        .price-tag { 
-            color: var(--brand-red); 
-            font-weight: 700; 
-            font-size: 1.05rem;
+        /* 使用 Grid 確保沒有表頭時，多個價格依然能完美對齊不跑位 */
+        .price-group-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 60px);
+            text-align: right;
+            gap: 15px;
         }
-
-        /* 複數價格欄位自適應 */
-        .spec-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 16px;
-            margin-bottom: 6px;
-            font-weight: 500;
-            color: #776c6a;
-            font-size: 0.9rem;
+        .price-group-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 55px);
+            text-align: right;
+            gap: 15px;
         }
+        .price-tag { color: var(--brand-red); font-weight: 700; font-size: 1.1rem; }
+        .price-none { color: #DDD; font-weight: 400; }
 
-        .spec-price-group {
-            display: flex;
-            gap: 4px;
-            margin-left: auto; /* 靠右對齊 */
-        }
-
-        .price-col {
-            width: 60px; 
-            text-align: center;
-            display: inline-block;
-        }
-
-        /* ====== 4. 頁尾響應式置中 ====== */
-        footer { 
-            background: var(--brand-dark); 
-            color: #A09391; 
-            padding: 40px 0 25px;
-            margin-top: 50px;
-        }
-
-        .footer-flex-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            text-align: center; /* 行動端預設置中 */
-        }
-
-        .footer-text-side {
-            text-align: center;
-        }
-
-        .btn-call { 
-            background: var(--brand-red); 
-            color: white; 
-            border-radius: 50px; 
-            padding: 10px 32px; 
-            font-weight: bold; 
-            text-decoration: none; 
-            display: inline-block; 
-            box-shadow: 0 4px 12px rgba(166,63,50,0.3);
-            font-size: 0.95rem;
-        }
-
-        .line-qrcode {
-            width: 150px;
-            height: 150px;
-            border-radius: 16px;
-            background: white;
-            padding: 8px;
-            display: block;
-            margin: 0 auto;
-        }
-
-        /* ====== 5. 針對平板與桌機的大螢幕微調 ====== */
         @media (min-width: 768px) {
             .hero-banner { padding: 65px 20px; }
             .hero-banner h1 { font-size: 2.3rem; }
             .hero-banner p { font-size: 1.05rem; }
-            .footer-text-side { text-align: left; } /* 電腦平板端文字靠左 */
-            .marquee-wrapper { font-size: 1.2rem; }
-            .marquee-title { font-size: 1.05rem; margin-left: 15px; padding: 4px 14px; }
+            .price-group-2 { grid-template-columns: repeat(2, 70px); gap: 20px; }
+            .price-group-3 { grid-template-columns: repeat(3, 65px); gap: 20px; }
+        }
+
+        /* ====== 完美置中頁尾 ====== */
+        footer { 
+            background: var(--brand-dark); 
+            color: #A09391; 
+            padding: 50px 0 40px; 
+            margin-top: 60px; 
+            border-top: 4px solid var(--brand-red);
+        }
+        .footer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            text-align: center;
+        }
+        .btn-call { 
+            background: var(--brand-red); 
+            color: white !important; 
+            border-radius: 50px; 
+            padding: 12px 35px; 
+            font-weight: bold; 
+            text-decoration: none; 
+            display: inline-block; 
+            box-shadow: 0 4px 12px rgba(166,63,50,0.3); 
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        .btn-call:hover { background-color: #b84a3b; }
+        .line-qrcode { 
+            width: 140px; 
+            height: 140px; 
+            border-radius: 12px; 
+            background: white; 
+            padding: 8px; 
+            display: block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
     </style>
 </head>
@@ -273,23 +193,23 @@
 </div>
 
 <div class="container mb-5">
-    <div class="row g-2 g-md-3"> <!-- 優化間距，手機端緊湊、電腦端寬敞 -->
+    <div class="row">
         
-        <!-- ================= 蛋餅類 ================= -->
+        <!-- ================= 蛋餅類 (單一價格頁面) ================= -->
         <div class="col-12">
             <h3 class="section-title">蛋餅類</h3>
             <div class="row g-2">
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">原味</span><span class="price-tag">$30</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">玉米</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">肉鬆</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">火腿</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">熱狗</span><span class="price-tag">$40</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">培根</span><span class="price-tag">$40</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮪魚</span><span class="price-tag">$40</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">燻雞</span><span class="price-tag">$40</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">起司</span><span class="price-tag">$40</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">薯餅</span><span class="price-tag">$45</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬排</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">原味蛋餅</span><span class="price-tag">$30</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">玉米蛋餅</span><span class="price-tag">$35</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">肉鬆蛋餅</span><span class="price-tag">$35</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">火腿蛋餅</span><span class="price-tag">$35</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">熱狗蛋餅</span><span class="price-tag">$40</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">培根蛋餅</span><span class="price-tag">$40</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮪魚蛋餅</span><span class="price-tag">$40</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">燻雞蛋餅</span><span class="price-tag">$40</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">起司蛋餅</span><span class="price-tag">$40</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">薯餅蛋餅</span><span class="price-tag">$45</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬排蛋餅</span><span class="price-tag">$50</span></div></div>
             </div>
         </div>
 
@@ -298,12 +218,12 @@
             <h3 class="section-title">漢堡類</h3>
             <div class="row g-2">
                 <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">蛋堡</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬肉</span><span class="price-tag">$45</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">香雞</span><span class="price-tag">$45</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬排</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">燻雞</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮪魚</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">卡拉</span><span class="price-tag">$65</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬肉堡</span><span class="price-tag">$45</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">香雞堡</span><span class="price-tag">$45</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬排堡</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">燻雞堡</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮪魚堡</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">卡拉雞腿堡</span><span class="price-tag">$65</span></div></div>
             </div>
         </div>
 
@@ -311,156 +231,79 @@
         <div class="col-12">
             <h3 class="section-title">吐司類</h3>
             <div class="row g-2">
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">夾蛋</span><span class="price-tag">$30</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">肉鬆蛋</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">火腿蛋</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">玉米蛋</span><span class="price-tag">$35</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">培根蛋</span><span class="price-tag">$40</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">法國土司</span><span class="price-tag">$45</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">法式火腿</span><span class="price-tag">$45</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">香雞蛋</span><span class="price-tag">$45</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">法式鮪魚</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮪魚蛋</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">燻雞蛋</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬排蛋</span><span class="price-tag">$50</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">總匯</span><span class="price-tag">$60</span></div></div>
-                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">卡拉蛋</span><span class="price-tag">$65</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">夾蛋吐司</span><span class="price-tag">$30</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">肉鬆蛋吐司</span><span class="price-tag">$35</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">火腿蛋吐司</span><span class="price-tag">$35</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">玉米蛋吐司</span><span class="price-tag">$35</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">培根蛋吐司</span><span class="price-tag">$40</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">法國吐司</span><span class="price-tag">$45</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">法式火腿吐司</span><span class="price-tag">$45</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">香雞蛋吐司</span><span class="price-tag">$45</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">法式鮪魚吐司</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮪魚蛋吐司</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">燻雞蛋吐司</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豬排蛋吐司</span><span class="price-tag">$50</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">總匯吐司</span><span class="price-tag">$60</span></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">卡拉蛋吐司</span><span class="price-tag">$65</span></div></div>
             </div>
         </div>
 
-        <!-- ================= 果醬類 ================= -->
+        <!-- ================= 果醬類 (已刪除上面的 吐司/厚片 小字) ================= -->
         <div class="col-12">
-            <h3 class="section-title">果醬類 (吐司 / 厚片)</h3>
+            <h3 class="section-title">果醬類</h3>
             <div class="row g-2">
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">吐司</div><div class="price-col">厚片</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">花生</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">巧克力</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">吐司</div><div class="price-col">厚片</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">奶酥</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">藍莓</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$35</span></div></div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">吐司</div><div class="price-col">厚片</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">草莓</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
-                    </div>
-                </div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">花生</span><div class="price-group-2"><span class="price-tag">$25</span><span class="price-tag">$30</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">奶酥</span><div class="price-group-2"><span class="price-tag">$25</span><span class="price-tag">$30</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">草莓</span><div class="price-group-2"><span class="price-tag">$25</span><span class="price-tag">$30</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">巧克力</span><div class="price-group-2"><span class="price-tag">$25</span><span class="price-tag">$30</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">藍莓</span><div class="price-group-2"><span class="price-tag">$30</span><span class="price-tag">$35</span></div></div></div>
             </div>
         </div>
 
-        <!-- ================= 中式點心 ================= -->
+        <!-- ================= 中式點心 (已刪除上面的 原味/加蛋 小字) ================= -->
         <div class="col-12">
-            <h3 class="section-title">忠式點心</h3>
+            <h3 class="section-title">中式點心</h3>
             <div class="row g-2">
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">原味</div><div class="price-col">加蛋</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">抓餅</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$45</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">煎餃</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$40</span></div><div class="price-col"><span class="price-tag">$55</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">水果燒餅</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$40</span></div><div class="price-col"><span class="price-tag">-</span></div></div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">原味</div><div class="price-col">加蛋</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">蘿蔔糕</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">$50</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">熱狗蛋</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">-</span></div></div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">原味</div><div class="price-col">加蛋</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">鐵板麵</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$40</span></div><div class="price-col"><span class="price-tag">$55</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">水餃</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">-</span></div></div>
-                    </div>
-                </div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">抓餅</span><div class="price-group-2"><span class="price-tag">$30</span><span class="price-tag">$45</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">蘿蔔糕</span><div class="price-group-2"><span class="price-tag">$35</span><span class="price-tag">$50</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鐵板麵</span><div class="price-group-2"><span class="price-tag">$40</span><span class="price-tag">$55</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">煎餃</span><div class="price-group-2"><span class="price-tag">$40</span><span class="price-tag">$55</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">熱狗蛋</span><div class="price-group-2"><span class="price-tag">$35</span><span class="price-none">-</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">水餃</span><div class="price-group-2"><span class="price-tag">$35</span><span class="price-none">-</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">水果燒餅</span><div class="price-group-2"><span class="price-tag">$40</span><span class="price-none">-</span></div></div></div>
             </div>
         </div>
 
-        <!-- ================= 飲料類 ================= -->
+        <!-- ================= 飲料類 (已刪除上面的 小/中/大 小字) ================= -->
         <div class="col-12">
             <h3 class="section-title">飲料類</h3>
             <div class="row g-2">
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">小</div><div class="price-col">中</div><div class="price-col">大</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">紅茶</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$15</span></div><div class="price-col"><span class="price-tag">$20</span></div><div class="price-col"><span class="price-tag">$25</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">咖啡</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">$40</span></div></div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">小</div><div class="price-col">中</div><div class="price-col">大</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">奶茶</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$20</span></div><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
-                    </div>
-                    <div class="menu-card">
-                        <span class="item-name">鮮奶茶</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$30</span></div><div class="price-col"><span class="price-tag">$35</span></div><div class="price-col"><span class="price-tag">$45</span></div></div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="spec-header-row"><span></span><div class="spec-price-group"><div class="price-col">小</div><div class="price-col">中</div><div class="price-col">大</div></div></div>
-                    <div class="menu-card">
-                        <span class="item-name">豆漿</span>
-                        <div class="spec-price-group"><div class="price-col"><span class="price-tag">$20</span></div><div class="price-col"><span class="price-tag">$25</span></div><div class="price-col"><span class="price-tag">$30</span></div></div>
-                    </div>
-                </div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">紅茶</span><div class="price-group-3"><span class="price-tag">$15</span><span class="price-tag">$20</span> excavation <span class="price-tag">$25</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">奶茶</span><div class="price-group-3"><span class="price-tag">$20</span><span class="price-tag">$25</span><span class="price-tag">$30</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">豆漿</span><div class="price-group-3"><span class="price-tag">$20</span><span class="price-tag">$25</span><span class="price-tag">$30</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">咖啡</span><div class="price-group-3"><span class="price-tag">$30</span><span class="price-tag">$35</span><span class="price-tag">$40</span></div></div></div>
+                <div class="col-lg-4 col-md-6 col-12"><div class="menu-card"><span class="item-name">鮮奶茶</span><div class="price-group-3"><span class="price-tag">$30</span><span class="price-tag">$35</span><span class="price-tag">$45</span></div></div></div>
             </div>
         </div>
 
     </div>
 </div>
 
+<!-- ====== 完美置中且絕不跑版的頁尾 ====== -->
 <footer>
     <div class="container">
-        <div class="footer-flex-container">
+        <div class="footer-container">
             <div>
                 <img src="file:///D:/home/官方.jpg" alt="官方 LINE QR Code" class="line-qrcode">
             </div>
-            <div class="footer-text-side">
-                <h2 class="mb-2 text-white fw-bold fs-3">想好要吃什麼了嗎？</h2>
-                <p class="mb-3 opacity-50 small">預訂專線：0958-535-577</p>
+            <div>
+                <h2 class="mb-2 text-white fw-bold fs-4">想好要吃什麼了嗎？</h2>
+                <p class="mb-2 opacity-50 small">預訂專線：0958-535-577</p>
                 <a href="tel:0958535577" class="btn-call">立即撥號預訂</a>
             </div>
         </div>
-        <div class="mt-4 pt-4 border-top border-secondary opacity-25 text-center">
-            <small>&copy; 貨櫃屋早餐店</small>
+        <div class="mt-4 pt-3 border-top border-secondary opacity-25 text-center">
+            <small>&copy; 貨櫃屋早餐店 All Rights Reserved.</small>
         </div>
     </div>
 </footer>
